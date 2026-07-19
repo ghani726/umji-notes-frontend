@@ -1,24 +1,24 @@
-import { Link } from "react-router";
-import useAuth from "../../hooks/Auth";
-
+import { Route, Routes } from "react-router";
+import Header from "../../components/Website/Header";
+import Footer from "../../components/Website/Footer";
+import Home from "./Home";
+import About from "./About";
+import Contact from "./Contact"
 
 const Website = () => {
-	const [isLoggedIn, setIsLoggedIn] = useAuth();
+  return (
+    <>
+      <Header></Header>
 
-	return (
-		<>
-			<div className="text-3xl font-bold text-primary-700">Home</div>
-			<button
-				onClick={() => {
-					setIsLoggedIn("Meow");
-				}}
-				className="bg-primary-600 p-4 text-white font-bold"
-			>
-				Change Value = {isLoggedIn}
-			</button>
-			<Link to="/app/">Notes</Link>
-		</>
-	);
+      <Routes>
+        <Route path="/" element={<Home></Home>}></Route>
+        <Route path="about" element={<About></About>}></Route>
+        <Route path="contact" element={<Contact></Contact>}></Route>
+        <Route path="*" element={<Error></Error>}></Route>
+      </Routes>
+      <Footer></Footer>
+    </>
+  );
 };
 
 export default Website;

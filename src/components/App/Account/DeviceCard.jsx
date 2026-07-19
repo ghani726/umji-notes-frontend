@@ -80,7 +80,7 @@ const DeviceCard = ({ os, browser, device, id }) => {
           {device.split(" ")[0]} | {device.split(" ")[2]}
         </h4>
         <p className="text-secondary-700">
-          {browser} on {os} {id}
+          {browser} on {os}
         </p>
       </div>
 
