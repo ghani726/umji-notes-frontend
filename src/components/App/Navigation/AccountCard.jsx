@@ -1,0 +1,75 @@
+import { CircleUserRound, LogOut } from "lucide-react";
+import { Link, useNavigate } from "react-router";
+import { Logout } from "../../../api/AuthAPI";
+import toast from "react-hot-toast";
+import useAuth from "../../../hooks/Auth";
+const AccountCard = ({ setIsMenuShown }) => {
+	const { setUser, setAccessToken, accessToken, setCurrentSession } = useAuth();
+
+	const navigate = useNavigate();
+	const handleLogout = async () => {
+		try {
+			const res = await Logout(accessToken);
+
+			if (!res.isLoggedIn) {
+				toast.dismissAll();
+				toast.success("Logged out successfully", {
+					style: {
+						maxWidth: "fit-content",
+					},
+					iconTheme: {
+						primary: "#4a12f3",
+					},
+				});
+				navigate("/login", { replace: true });
+				setUser({});
+				setAccessToken(null);
+				setCurrentSession(null)
+			}
+		} catch (error) {
+			if (error.response) {
+				return toast.error(error.response.data.message);
+			} else {
+				return toast.error(error.message);
+			}
+		}
+	};
+	return (
+		<div
+			className="fixed inset-0 z-6"
+			onClick={() => {
+				setIsMenuShown(false);
+			}}
+		>
+			<div className="menu z-10 flex flex-col items-start justify-center p-2 bg-white absolute right-2 animate-slide-in-down top-15.5 gap-2 rounded-xl shadow-[0_0_10px_rgba(0,0,0,0.3)] ">
+				<Link
+					to="/app/account/"
+					onClick={() => {
+						setIsMenuShown(false);
+					}}
+					className={` p-2 w-full text-left rounded-lg cursor-pointer duration-300 ease-in-out transition-all text-secondary-600 flex items-center gap-2 bg-transparent hover:bg-secondary-100 hover:text-primary-700`}
+				>
+					<CircleUserRound
+						className="h-5 w-5 shrink-0"
+						size={24}
+						strokeWidth={2.2}
+					></CircleUserRound>
+					<p className={`text-xs`}>Account</p>
+				</Link>
+				<Link
+					onClick={handleLogout}
+					className={` p-2 w-full text-left rounded-lg cursor-pointer duration-300 ease-in-out transition-all text-secondary-600 flex items-center gap-2 bg-transparent hover:bg-secondary-100 hover:text-red-500`}
+				>
+					<LogOut
+						className="h-5 w-5 shrink-0"
+						size={24}
+						strokeWidth={2.2}
+					></LogOut>
+					<p className={`text-xs`}>Logout</p>
+				</Link>
+			</div>
+		</div>
+	);
+};
+
+export default AccountCard;
