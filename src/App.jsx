@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router";
 import { Toaster } from "react-hot-toast";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import AppNotes from "./pages/App/App";
 import Website from "./pages/Website/Website";
 import Login from "./pages/Auth/Login";
@@ -15,6 +16,7 @@ const App = () => {
 			<Route path="/register" element={<Register></Register>}></Route>
 		</Routes>
 		<Toaster></Toaster>
+		<SpeedInsights />
 		</>
 	);
 };
